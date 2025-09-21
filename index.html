@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wellness Journal & Mood Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🌸 Wellness Journal & Mood Tracker</h1>
+  </header>
+
+  <main>
+    <!-- Mood Selector -->
+    <section class="mood-section">
+      <h2>How are you feeling today?</h2>
+      <div class="mood-buttons">
+        <button onclick="logMood('😊')">😊</button>
+        <button onclick="logMood('😐')">😐</button>
+        <button onclick="logMood('😢')">😢</button>
+        <button onclick="logMood('😡')">😡</button>
+        <button onclick="logMood('😴')">😴</button>
+      </div>
+    </section> 
+
+    <!-- Journal -->
+    <section class="journal-section">
+      <h2>Daily Journal</h2>
+      <textarea id="journalEntry" placeholder="Write your thoughts..."></textarea>
+      <br>
+      <button onclick="saveJournal()">Save Entry</button>
+      <button onclick="togglePrivacy()">🔒 Privacy</button>
+      <button onclick="exportPDF()">📄 Export PDF</button>
+    </section>
+
+    <!-- Mood Chart -->
+    <section>
+      <h2>Mood Trends</h2>
+      <canvas id="moodChart"></canvas>
+    </section>
+
+    <!-- Motivational Quotes -->
+    <section class="quotes">
+      <h2>✨ Motivation for You</h2>
+      <p id="quote"></p>
+    </section>
+
+    <!-- 🔔 Crazy Reminder Section -->
+    <section id="reminder-section" style="margin:50px; text-align:center;">
+      <h2 style="color:#ff1493;">🎉 Crazy Reminder!</h2>
+      <input type="text" id="msg" placeholder="Enter your Crazy reminder"><br><br>
+      <input type="number" id="time" placeholder="Seconds"><br><br>
+      <button onclick="setReminder()" style="background:#ff1493;color:white;font-weight:bold;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;">
+        Set Crazy Reminder
+      </button>
+      <p id="status"></p>
+    </section>
+
+  </main>
+
+  <!-- Existing Script -->
+  <script src="script.js"></script>
+
+  <!-- 🔔 Crazy Reminder Script -->
+  <script>
+    // Request permission on page load
+    if (Notification.permission !== "granted" && Notification.permission !== "denied") {
+      Notification.requestPermission();
+    }
+
+    function setReminder() {
+      let msg = document.getElementById("msg").value;
+      let time = document.getElementById("time").value;
+
+      if (!msg || !time) {
+        document.getElementById("status").innerText = "⚠️ Please enter message & time.";
+        return;
+      }
+
+      document.getElementById("status").innerText = "⏳ Crazy Reminder set!";
+
+      setTimeout(() => {
+        // Always show alert fallback
+        alert("⏰ Crazy Reminder: " + msg);
+
+        // Desktop notification if permission granted
+        if (Notification.permission === "granted") {
+          new Notification("🎉 Crazy Reminder!", { 
+            body: msg,
+            icon: "https://cdn-icons-png.flaticon.com/512/992/992700.png"
+          });
+        }
+
+        // Optional sound
+        let audio = new Audio('https://www.soundjay.com/buttons/sounds/beep-07.mp3');
+        audio.play();
+      }, time * 1000);
+    }
+  </script>
+</body>
+</html>
